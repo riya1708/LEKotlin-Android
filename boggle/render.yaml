@@ -1,0 +1,15 @@
+# Render.com Blueprint — deploy with one click via the Render dashboard.
+# 1. Push this repo to GitHub (already done).
+# 2. On render.com: New > Blueprint > pick this repo.
+# 3. Render reads this file, builds, and gives you a public https URL.
+services:
+  - type: web
+    name: boggle
+    runtime: node
+    rootDir: boggle
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "20"

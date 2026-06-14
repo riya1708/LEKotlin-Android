@@ -90,6 +90,15 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Serve the built React client (single-service deployment).
+// `npm run build` in ../client produces ../client/dist.
+const clientDist = `${__dirname}/../client/dist`;
+if (fs.existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  app.get('*', (_req, res) => res.sendFile(`${clientDist}/index.html`));
+  console.log('Serving client from', clientDist);
+}
+
 const httpServer = createServer(app);
 const io = new Server(httpServer, {
   cors: { origin: '*', methods: ['GET', 'POST'] },
